@@ -1,0 +1,5 @@
+<div>
+    <!-- He who is contented is rich. - Laozi -->
+     <h1>{{ $post->title }}</h1>
+     <p>{{ $post->content }}</p>  
+</div>
