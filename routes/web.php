@@ -22,9 +22,12 @@ use App\Http\Controllers\Admin\DashboardController;
 //     return view('hello', ['title'=>"Welcome page"]);
 // });
 
-Route::get('/', [HomeController::class, 'index']);
+// Route::get('/', [HomeController::class, 'index']);
 // Route::get('/admin', 'App\Http\Controllers\Admin\DashboardController');
 Route::get('/admin', [DashboardController::class]);
 
-Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index']);
-Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show']);
+Route::get('/', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
+
+Route::get('/login', [App\Http\Controllers\AuthController::class, 'login'])->name('login');
+Route::get('/register', [App\Http\Controllers\AuthController::class, 'register'])->name('register');
