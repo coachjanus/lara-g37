@@ -8,6 +8,6 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('home', ['title'=>"Home oage"]);
+        return view('welcome', ['title'=>"Home Page"]);
     }
 }
