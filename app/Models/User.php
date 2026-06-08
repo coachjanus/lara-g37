@@ -30,6 +30,19 @@ class User extends Authenticatable
         ];
     }
 
+    public function initials()
+    {
+        $words = explode(' ', $this->name);
+        $initials = '';
+
+        foreach ($words as $w) {
+            $initials .= mb_substr($w, 0, 1);
+        }
+
+        return mb_strtoupper($initials);
+    }
+
+
     public function posts(): \Illuminate\Database\Eloquent\Relations\HasMany {
         return $this->hasMany(Post::class);
     }
