@@ -24,7 +24,10 @@ dark:border-zinc-700 dark:bg-zinc-900">
                     :current="request()->routeIs('admin.posts')" wire:navigate>
                     {{ __('Posts') }}
                 </flux:sidebar.item>
-                
+                <flux:sidebar.item icon="document-text" :href="route('categories.index')"
+                    :current="request()->routeIs('categories.index')" wire:navigate>
+                    {{ __('Categories') }}
+                </flux:sidebar.item>
                 <flux:sidebar.item icon="user" :href="route('admin.users')"
                     :current="request()->routeIs('admin.users')" wire:navigate>
                     {{ __('Users') }}

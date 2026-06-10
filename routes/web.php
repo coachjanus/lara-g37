@@ -15,11 +15,21 @@ Route::get('/admin', [DashboardController::class])->name('admin.dashboard');
 Route::get('/', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+
+Route::resources([
+    'admin/categories' => App\Http\Controllers\Admin\CategoryController::class,
+]);
 
 Route::prefix('admin')->group(function () {
     Route::livewire('/', 'admin::dashboard')->name('admin.dashboard');
     Route::livewire('/posts', 'admin::post.post-table')->name('admin.posts');
     Route::livewire('/users', 'admin::user.user-table')->name('admin.users');
+    Route::livewire('/posts/create', 'admin::post.create')->name('admin.posts.create');
 });
-
-// Route::livewire('/admin', 'admin::dashboard')->name('admin.dashboard');
