@@ -54,6 +54,7 @@ focus:ring-blue-500 focus:border-blue-500 block p-2.5" wire:model.live="perPage"
                         @endif
                     </button>
                 </th>
+                <th class="px-4 py-2 border">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -62,6 +63,9 @@ focus:ring-blue-500 focus:border-blue-500 block p-2.5" wire:model.live="perPage"
                 <td class="px-4 py-2 border">{{ $post->title }}</td>
                 <td class="px-4 py-2 border">{{ $post->user->name }}</td>
                 <td class="px-4 py-2 border">{{ $post->created_at->format('Y-m-d') }}</td>
+                <td class="px-4 py-2 border">
+                    <a href="{{ route('admin.posts.edit', $post) }}" class="text-blue-500 hover:text-blue-700">Edit</a>
+                </td>
             </tr>
             @endforeach
         </tbody>

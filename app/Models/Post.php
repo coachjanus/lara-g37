@@ -7,9 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Sluggable\Attributes\Sluggable;
 
-#[Fillable(['user_id', 'category_id', 'title', 'slug', 'excerpt', 'content', 'cover_image', 'status', 'likes_count',
-'views_count', 'published_at'])]
+#[Fillable(['user_id', 'category_id', 'title',  'excerpt', 'content', 'cover_image', 'status', 'likes_count', 'views_count', 'published_at'])]
+
+// https://spatie.be/docs/laravel-sluggable/v4/installation-setup
+
+#[Sluggable(from: 'title', to: 'slug')]
 class Post extends Model
 {
     /** @use HasFactory<\Database\Factories\PostFactory> */

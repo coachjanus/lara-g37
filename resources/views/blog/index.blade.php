@@ -101,7 +101,7 @@
                     <article class="bg-white dark:bg-slate-900/40 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-300 flex flex-col h-full group">
                         <!-- Cover Image -->
                         <div class="h-48 w-full overflow-hidden relative">
-                            <img src="{{ $post->cover_image }}" alt="{{ $post->title }}"
+                            <img src="/storage/{{ $post->cover_image }}" alt="{{ $post->title }}"
                                 class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 to-transparent"></div>
                         </div>

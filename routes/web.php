@@ -32,4 +32,5 @@ Route::prefix('admin')->group(function () {
     Route::livewire('/posts', 'admin::post.post-table')->name('admin.posts');
     Route::livewire('/users', 'admin::user.user-table')->name('admin.users');
     Route::livewire('/posts/create', 'admin::post.create')->name('admin.posts.create');
+    Route::livewire('/posts/{post}/edit', 'admin::post.update')->name('admin.posts.edit');
 });
