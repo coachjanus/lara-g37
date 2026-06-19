@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('cover_image')->nullable();
             $table->string('status')->default('draft'); // 'draft' or 'published'
             $table->integer('likes_count')->default(0);
-            $table->integer('views_count')->default(0);
+            $table->unsignedBigInteger('views_count')->default(0);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });

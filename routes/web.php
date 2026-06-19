@@ -14,6 +14,7 @@ Route::get('/admin', [DashboardController::class])->name('admin.dashboard');
 
 Route::get('/', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
+Route::livewire('/blog', 'pages::blog.post-list')->name('blog');
 
 Route::get('/contact', function () {
     return view('contact');
@@ -22,6 +23,9 @@ Route::get('/contact', function () {
 Route::get('/about', function () {
     return view('about');
 })->name('about');
+
+// RoleController
+Route::get('/admin/roles', [App\Http\Controllers\Admin\RoleController::class, 'index'])->name('roles.index');
 
 Route::resources([
     'admin/categories' => App\Http\Controllers\Admin\CategoryController::class,

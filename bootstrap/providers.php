@@ -3,4 +3,6 @@
 return [
     App\Providers\AppServiceProvider::class,
     App\Providers\FortifyServiceProvider::class,
+    // App\Providers\MyServiceProvider::class,  
+    Spatie\Permission\PermissionServiceProvider::class,
 ];

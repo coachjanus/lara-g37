@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -16,8 +17,9 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+    use HasRoles;
 
-    /**
+    /**S
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -42,6 +44,9 @@ class User extends Authenticatable
         return mb_strtoupper($initials);
     }
 
+    public function isAdmin() {
+        return $this->hasRole('admin');
+    }
 
     public function posts(): \Illuminate\Database\Eloquent\Relations\HasMany {
         return $this->hasMany(Post::class);

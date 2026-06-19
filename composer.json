@@ -15,6 +15,7 @@
         "laravel/tinker": "^3.0",
         "livewire/flux": "*",
         "livewire/livewire": "*",
+        "spatie/laravel-permission": "*",
         "spatie/laravel-sluggable": "*"
     },
     "require-dev": {
